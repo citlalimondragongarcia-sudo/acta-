@@ -31,20 +31,17 @@
       border: 15px solid #2e7d32;
       position: relative;
       overflow: hidden;
-
-      /* MARCA DE AGUA COMO FONDO */
-      background-image: url('calcomania.jpg'); /* Cambia por tu ruta */
+      background-image: url('calcomania.jpg'); 
       background-repeat: no-repeat;
       background-position: center;
-      background-size: 500px; /* Ajusta el tamaño de la marca de agua */
-      opacity: 1; /* Mantener contenido visible encima */
+      background-size: 500px; 
+      opacity: 1;
     }
 
-    /* ESCUDO SUPERIOR CENTRAL */
     .escudo-top {
       display: block;
       margin: 0 auto 10px auto;
-      width: 100px; /* Ajusta el tamaño manualmente */
+      width: 100px;
     }
 
     .field-label {
@@ -59,6 +56,11 @@
       font-size: 12px;
       background-color: rgba(255,255,255,0.85);
       min-height: 24px;
+      cursor: text; /* indica que es editable */
+    }
+
+    .field-box[contenteditable="true"]:focus {
+      outline: 2px solid #2e7d32; /* resalta cuando editas */
     }
 
     .mini-table {
@@ -92,7 +94,7 @@
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 40px; /* espacio entre QR y firma */
+      gap: 40px;
       margin-top: 20px;
     }
 
@@ -109,117 +111,90 @@
       margin-bottom: 15px;
       color: #2e7d32;
     }
+
+    .btn-guardar {
+      margin-top: 20px;
+      display: block;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
   <div class="acta-container">
-    <!-- ESCUDO SUPERIOR -->
     <img src="escudo.png" alt="Escudo Superior" class="escudo-top">
 
     <h3 class="text-center fw-bold">ACTA DE NACIMIENTO</h3>
     <div class="pais-text">Estados Unidos Mexicanos</div>
 
-    <!-- ENCABEZADO SUPERIOR -->
+    <!-- ENCABEZADO -->
     <div class="row mb-3">
       <div class="col-md-6">
         <span class="field-label">Folio de Impresión:</span><br>
-        <span class="folio">0000000</span>
+        <span class="folio" contenteditable="true">0000000</span>
       </div>
       <div class="col-md-6 text-end">
         <span class="field-label">Identificador Electrónico:</span><br>
-        <span>04002000120160002965</span>
+        <span contenteditable="true">04002000120160002965</span>
       </div>
     </div>
 
-    <!-- BLOQUE SUPERIOR DERECHO -->
+    <!-- BLOQUE DERECHO -->
     <div class="row mb-3">
       <div class="col-md-6"></div>
       <div class="col-md-6 text-end">
         <div class="mb-1">
-          <span class="field-label">Clave Única de Registro de Población:</span>
-          <div class="field-box">__________</div>
+          <span class="field-label">CURP:</span>
+          <div class="field-box" contenteditable="true">MOGC041223MMCNRTA1</div>
         </div>
-        <div class="mb-1">
-          <span class="field-label">Número de Certificado de Nacimiento:</span>
-          <div class="field-box">__________</div>
-        </div>
-        <div class="mb-1">
-          <span class="field-label">Entidad de Registro:</span>
-          <div class="field-box">__________</div>
-        </div>
-        <div class="mb-1">
-          <span class="field-label">Municipio de Registro:</span>
-          <div class="field-box">__________</div>
-        </div>
-
-        <!-- TABLITA -->
-        <table class="mini-table mt-2">
-          <tr>
-            <td><strong>Oficialía:</strong><br>__________</td>
-            <td><strong>Fecha de Registro:</strong><br>__________</td>
-          </tr>
-          <tr>
-            <td><strong>Libro:</strong><br>__________</td>
-            <td><strong>Número de Acta:</strong><br>__________</td>
-          </tr>
-        </table>
       </div>
     </div>
 
-    <!-- DATOS DE LA PERSONA -->
+    <!-- DATOS PERSONA -->
     <div class="section-title">Datos de la Persona Registrada</div>
     <div class="row mb-2">
       <div class="col-md-4">
         <span class="field-label">Nombre(s):</span>
-        <div class="field-box">CITLALI</div>
+        <div class="field-box" contenteditable="true">CITLALI</div>
       </div>
       <div class="col-md-4">
         <span class="field-label">Primer Apellido:</span>
-        <div class="field-box">MONDRAGON</div>
+        <div class="field-box" contenteditable="true">MONDRAGON</div>
       </div>
       <div class="col-md-4">
         <span class="field-label">Segundo Apellido:</span>
-        <div class="field-box">GARCIA</div>
+        <div class="field-box" contenteditable="true">GARCIA</div>
       </div>
     </div>
 
     <div class="row mb-2">
       <div class="col-md-3">
         <span class="field-label">Sexo:</span>
-        <div class="field-box">FEMENINO </div>
+        <div class="field-box" contenteditable="true">FEMENINO</div>
       </div>
       <div class="col-md-5">
         <span class="field-label">Fecha de Nacimiento:</span>
-        <div class="field-box">23/12/2004</div>
+        <div class="field-box" contenteditable="true">23/12/2004</div>
       </div>
       <div class="col-md-4">
         <span class="field-label">Lugar de Nacimiento:</span>
-        <div class="field-box">ACAMBAY </div>
+        <div class="field-box" contenteditable="true">ACAMBAY</div>
       </div>
     </div>
 
-    <!-- DATOS DE PADRES -->
+    <!-- DATOS PADRES -->
     <div class="section-title">Datos de Filiación</div>
     <div class="row mb-2">
       <div class="col-md-6">
         <span class="field-label">Nombre del Padre:</span>
-        <div class="field-box">MAYOLO</div>
+        <div class="field-box" contenteditable="true">MAYOLO</div>
       </div>
       <div class="col-md-6">
         <span class="field-label">Nombre de la Madre:</span>
-        <div class="field-box">MARICELA</div>
+        <div class="field-box" contenteditable="true">MARICELA</div>
       </div>
     </div>
 
-    <!-- CURP -->
-    <div class="row mb-2">
-      <div class="col-md-12">
-        <span class="field-label">CURP:</span>
-        <div class="field-box">MOGC041223MMCNRTA1</div>
-      </div>
-    </div>
-
-    <!-- QR Y FIRMA ELECTRÓNICA -->
+    <!-- QR Y FIRMA -->
     <div class="qr-firma-container">
       <div class="qr-box">
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=Acta%20de%20Nacimiento" alt="QR">
@@ -231,6 +206,18 @@
       </div>
     </div>
 
+    <!-- BOTÓN GUARDAR -->
+    <button class="btn btn-success btn-guardar" onclick="guardarDatos()">Guardar Cambios</button>
   </div>
+
+  <script>
+    function guardarDatos() {
+      let datos = [];
+      document.querySelectorAll('[contenteditable="true"]').forEach(el => {
+        datos.push(el.innerText);
+      });
+      alert("Datos guardados temporalmente:\n\n" + datos.join("\n"));
+    }
+  </script>
 </body>
 </html>
